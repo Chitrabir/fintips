@@ -47,3 +47,39 @@ var POPULAR = [
     });
   });
 })();
+
+// Share buttons (article pages only)
+(function () {
+  var art = document.querySelector("article.post");
+  if (!art) return;
+  var link = location.href.split("#")[0];
+  var u = encodeURIComponent(link);
+  var t = encodeURIComponent(document.title);
+  var box = document.createElement("div");
+  box.className = "share";
+  box.innerHTML =
+    "<strong>Share this article</strong>" +
+    '<div class="sbtns">' +
+    '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + u + '">Facebook</a>' +
+    '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + t + "%20" + u + '">WhatsApp</a>' +
+    '<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + t + "&url=" + u + '">X</a>' +
+    '<a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + u + '">LinkedIn</a>' +
+    '<button type="button" class="copy">Copy link</button>' +
+    "</div>";
+  var note = art.querySelector(".note");
+  if (note) art.insertBefore(box, note); else art.appendChild(box);
+
+  var copy = box.querySelector(".copy");
+  copy.addEventListener("click", function () {
+    var done = function () { copy.textContent = "Link copied!"; setTimeout(function () { copy.textContent = "Copy link"; }, 2000); };
+    if (navigator.clipboard) { navigator.clipboard.writeText(link).then(done); }
+    else { var i = document.createElement("input"); i.value = link; document.body.appendChild(i); i.select(); document.execCommand("copy"); i.remove(); done(); }
+  });
+
+  if (navigator.share) {
+    var n = document.createElement("button");
+    n.type = "button"; n.textContent = "Share...";
+    n.addEventListener("click", function () { navigator.share({ title: document.title, url: link }).catch(function () {}); });
+    box.querySelector(".sbtns").insertBefore(n, copy);
+  }
+})();
