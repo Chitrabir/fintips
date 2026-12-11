@@ -446,4 +446,11 @@ hr { border: 0; border-top: 1px solid var(--line); }
   .post .lead { font-size: 1.08rem; }
   .popular { padding: 19px; }
   footer { margin-top: 48px; padding: 32px 0; }
+   .flogo img {
+    height: 40px;
+    width: auto;
+    max-width: 180px;
+    display: block;
+    object-fit: contain;
+}
 }
