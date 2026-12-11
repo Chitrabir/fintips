@@ -57,6 +57,14 @@ var POPULAR = [
   var t = encodeURIComponent(document.title);
   var box = document.createElement("div");
   box.className = "share";
+  var st = document.createElement("style");
+  st.textContent =
+    ".share{margin:2.2rem 0 0;padding:1.1rem 1.3rem;background:#eef5f0;border-radius:10px;font-family:'Times New Roman',Times,serif}" +
+    ".share strong{display:block;font-size:1.15rem}" +
+    ".sbtns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.7rem}" +
+    ".sbtns a,.sbtns button{font-family:inherit;font-size:1rem;padding:.5rem 1rem;border:1px solid #1e4a35;color:#1e4a35;background:#fff;border-radius:6px;text-decoration:none;cursor:pointer;line-height:1.3;display:inline-block}" +
+    ".sbtns a:hover,.sbtns button:hover{background:#1e4a35;color:#fff}";
+  document.head.appendChild(st);
   box.innerHTML =
     "<strong>Share this article</strong>" +
     '<div class="sbtns">' +
