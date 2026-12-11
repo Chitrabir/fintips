@@ -33,3 +33,11 @@ nav a{margin-left:1.2rem;text-decoration:none;color:var(--ink);font-size:1.05rem
 footer{background:#f4f7f5;border-top:1px solid var(--line);padding:2rem 0;margin-top:3rem}
 footer p{margin:.2rem 0}
 @media(max-width:620px){body{font-size:1.1rem}.hero h1{font-size:2.1rem}.post h1{font-size:2rem}.card{grid-template-columns:1fr}.brand img{height:50px}nav a{margin-left:.8rem}}
+
+.popular{margin:2.5rem 0 0;padding:1.3rem 1.5rem;border:1px solid var(--line);border-radius:10px;background:#fff}
+.popular h2{font-size:1.5rem!important;margin:0 0 .6rem!important}
+.popular ol{margin:0;padding-left:1.4rem}.popular li{margin:.5rem 0;line-height:1.4}
+.popular a{color:var(--ink);text-decoration:none;font-weight:bold}.popular a:hover{color:var(--green2);text-decoration:underline}
+section>.popular{margin-bottom:0}
+.done{margin:0;font-size:1.15rem;color:var(--green)}
+.err{color:#9b1c1c}
